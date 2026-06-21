@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开宝体育 · 信息索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fafbfc;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #1e293b;
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 3.5rem;
+            width: 100%;
+        }
+
+        /* 标题层级 */
+        h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            margin-bottom: 0.25rem;
+            color: #0b1e33;
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-top: 0.3rem;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin: 2.5rem 0 1rem 0;
+            color: #1e293b;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px dashed #dce2eb;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 1.8rem 0 0.6rem 0;
+            color: #1e3a5f;
+        }
+
+        /* 卡片 & 列表 */
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: #b3c9e5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: #1e3a5f;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-header .badge {
+            background: #eef2f8;
+            color: #1e3a5f;
+            font-size: 0.7rem;
+            font-weight: 400;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+        }
+
+        .card p,
+        .card li {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        ul.attr-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        ul.attr-list li {
+            padding: 0.2rem 0;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        ul.attr-list li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        /* 提示区 */
+        .note-box {
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 1.3rem 1.6rem;
+            margin: 2rem 0 1.5rem;
+            border-left: 4px solid #2563eb;
+            font-size: 0.95rem;
+        }
+
+        .note-box strong {
+            color: #1e3a5f;
+        }
+
+        .faq-mini {
+            margin: 2rem 0 1rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e9edf2;
+            padding: 0.9rem 0;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #0b1e33;
+            margin-bottom: 0.15rem;
+        }
+
+        .faq-a {
+            color: #475569;
+            font-size: 0.92rem;
+        }
+
+        .link-sentence {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 0.8rem 1.5rem;
+            margin: 2rem 0 1rem;
+            text-align: center;
+            font-size: 0.98rem;
+        }
+
+        .link-sentence a {
+            color: #1e3a5f;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #b3c9e5;
+            transition: color 0.15s, border-bottom-color 0.15s;
+        }
+
+        .link-sentence a:hover {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 2.2rem 0 1rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 2rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.8rem 1.2rem 2.8rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+                padding-left: 0.75rem;
+            }
+
+            .subhead {
+                font-size: 0.85rem;
+                padding-left: 1rem;
+            }
+
+            .card {
+                padding: 1rem 1.2rem;
+            }
+
+            .link-sentence {
+                font-size: 0.9rem;
+                padding: 0.7rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- hero / 标题区 -->
+        <h1>开宝体育 · 资料索引</h1>
+        <div class="subhead">信息聚合 · 知识库式整理 &nbsp;|&nbsp; 版本 2025</div>
+
+        <!-- 说明区：切入角度与背景 -->
+        <p style="margin: 1.2rem 0 0.2rem; font-size: 0.98rem; color: #334155;">
+            本页围绕「<strong>开宝体育</strong>」这一主题，从资料整理与信息索引的角度出发，将分散的说明、特点、应用场景与常见疑问汇集为结构化的知识卡片与提示区域。不求面面俱到，但求条目清晰，便于检索与回溯。
+        </p>
+
+        <!-- 介绍区：基本信息卡片 -->
+        <h2>一、简介</h2>
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-header">
+                    <span>平台属性</span>
+                    <span class="badge">体育·信息</span>
+                </div>
+                <p>
+                    <a href="https://portal-kaibao.com" style="text-decoration: none; color: #1e3a5f; border-bottom: 1px solid #b3c9e5;">开宝体育</a> 
+                    是一个面向体育信息聚合与内容索引的平台，其门户站点提供了多种资料分类、事件归档及数据参考的入口。从基础赛事信息到专项主题整理，均可通过该索引页面逐步深入。
+                </p>
+            </div>
+        </div>
+
+        <!-- 特点区：目录感卡片 + 知识库节点 -->
+        <h2>二、索引结构特点</h2>
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-header">
+                    <span>📂 分类目录式导航</span>
+                    <span class="badge">层级</span>
+                </div>
+                <p>信息按主题、赛事类型、数据维度进行分层收纳，每个类别对应独立的知识节点。使用者可依据自身需求，沿目录逐级翻阅，而非依赖全文搜索。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span>📌 条目化说明</span>
+                    <span class="badge">原子</span>
+                </div>
+                <p>每个说明单元保持相对独立，包含标签、简短定义与关联引用。这种设计便于后续扩展与交叉索引，也降低了阅读时的认知负载。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span>🔗 内聚式链接</span>
+                    <span class="badge">引用</span>
+                </div>
+                <p>关键术语与相关卡片之间通过内部锚点或语义关联彼此呼应，形成一张可追溯的信息网络。外部引用则统一指向可信源，例如 
+                    <a href="https://portal-kaibao.com" style="text-decoration: none; border-bottom: 1px solid #b3c9e5; color: #1e3a5f;">开宝体育</a> 的官方索引入口。</p>
+            </div>
+        </div>
+
+        <!-- 提示区：使用建议 -->
+        <h3>使用建议</h3>
+        <div class="note-box">
+            <strong>提示：</strong> 浏览时可以重点关注卡片顶部的标签（badge），它们标注了该条目的内容类型。如果需要快速定位某个主题，建议先扫描页面内 h2 与 h3 标题层级，再进入对应卡片阅读细节。
+        </div>
+
+        <!-- 相关信息区：场景 / 关联主题 -->
+        <h2>三、相关场景与适用方向</h2>
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-header">
+                    <span>资料归档与整理</span>
+                    <span class="badge">场景</span>
+                </div>
+                <ul class="attr-list">
+                    <li>赛事历史数据与赛季回顾的集中存放</li>
+                    <li>不同体育项目的规则、术语、发展脉络汇编</li>
+                    <li>信息碎片的结构化重组，便于团队协作查阅</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span>参考与检索</span>
+                    <span class="badge">场景</span>
+                </div>
+                <ul class="attr-list">
+                    <li>作为内容索引的起点，逐步下钻到具体条目</li>
+                    <li>将多来源信息统一映射至同一知识框架</li>
+                    <li>提供版本化记录，便于追溯信息变更</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要区 -->
+        <h2>四、常见疑问摘要</h2>
+        <div class="faq-mini">
+            <div class="faq-item">
+                <div class="faq-q">Q：索引页面是否包含实时数据？</div>
+                <div class="faq-a">本页以结构化说明与分类目录为主，不直接展示实时动态数据。具体赛事信息或实时内容请参考对应子目录或授权接口。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q：如何引用或转载这里的资料卡片？</div>
+                <div class="faq-a">建议标明信息来源为“开宝体育知识索引”，并附上原链接。所有卡片内容均基于公开资料整理，不构成专业建议。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q：是否会定期更新索引结构？</div>
+                <div class="faq-a">是的，索引层级和卡片内容会根据资料库的扩充进行周期性调整，以保持目录的准确性与可用性。</div>
+            </div>
+        </div>
+
+        <!-- 嵌入链接的句子（自然） -->
+        <div class="link-sentence">
+            若要进一步浏览完整的资料目录与分类索引，可前往 
+            <a href="https://portal-kaibao.com">开宝体育</a> 
+            的主信息页面，从中获取更多结构化条目。
+        </div>
+
+        <hr>
+        <div class="footer-note">
+            · 知识库入口式索引 · 仅作资料整理与信息参考 ·
+        </div>
+    </div>
+</body>
+</html>
